@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#07131c">
-<meta name="bwc-version" content="4.4-ultra-legend">
+<meta name="bwc-version" content="4.5-ultra-legend">
 <meta name="bwc-features" content="chal-consulting-studio-intro,clean-cinematic,cinematic-video,opening-audio,50-teams,50-five-player-rosters,country-flags,supporter-flags,bilingual,quick-match,world-cup,training,total-football,controllable-goalkeeper,ultra-legend,elite-goalkeeper,responsive-layout,responsive-controls,compact-team-menu,portrait-camera,match-stats,stability-recovery">
 <title>Blocky World Cup — Bilingual Fun Cup</title>
 <link rel="icon" href="/favicon.svg?v=300" type="image/svg+xml">
@@ -342,7 +342,7 @@ body{background:radial-gradient(circle at 15% 10%,#34d6ff 0,transparent 28%),rad
   <img class="cover-photo haaland" src="haaland.jpg?v=300" onerror="this.onerror=null;this.src='assets/haaland.jpg?v=300'" alt="Erling Haaland avec la Norvège">
   <img class="cover-photo vozinha" src="vozinha.jpg?v=300" onerror="this.onerror=null;this.src='assets/vozinha.jpg?v=300'" alt="Vozinha avec le Cap-Vert">
   <div class="cover-shade"></div><div class="cover-cut"></div>
-  <div class="cover-logo"><div class="cover-badge">Ultra Legend Edition · V4.4</div><h1><span>Blocky</span><em>World Cup</em></h1><div id="coverEdition" class="cover-edition">Football rétro nouvelle génération</div></div>
+  <div class="cover-logo"><div class="cover-badge">Ultra Legend Edition · V4.5</div><h1><span>Blocky</span><em>World Cup</em></h1><div id="coverEdition" class="cover-edition">Football rétro nouvelle génération</div></div>
   <div class="cover-player left"><strong>Erling Haaland</strong><small id="haalandRole">Norvège · Attaquant</small></div>
   <div class="cover-player right"><strong>Vozinha</strong><small id="vozinhaRole">Cap-Vert · Gardien</small></div>
   <div id="pressStart" class="press-start">Appuie sur Entrée ou touche l’écran</div>
@@ -378,7 +378,7 @@ body{background:radial-gradient(circle at 15% 10%,#34d6ff 0,transparent 28%),rad
 <div id="tools"><button id="viewBtn" class="icon" type="button" title="Changer de vue (V)" aria-label="Changer de vue (V)">VUE</button><button id="controlsBtn" class="icon" title="Afficher les commandes">⌨</button><button id="langGame" class="icon" title="Langue">FR</button><button id="sound" class="icon" title="Son">🔊</button><button id="full" class="icon" title="Plein écran">⛶</button><button id="pauseBtn" class="icon" title="Pause">Ⅱ</button></div>
 <div id="controlsShade"></div>
 <div id="pcControls" role="dialog" aria-modal="true" aria-labelledby="pcTitle"><div id="pcTitle" class="pc-title">⌨ Commandes — clavier AZERTY</div><span><kbd>ZQSD</kbd><em data-action="move">Bouger / Move</em></span><span><kbd>J</kbd><em data-action="pass">Passe / Pass</em></span><span><kbd>K</kbd><em data-action="shoot">Tir / Shoot</em></span><span><kbd>L</kbd><em data-action="tackle">Tacle / Tackle</em></span><span><kbd>I</kbd><em data-action="switch">Changer / Switch</em></span><span><kbd>G</kbd><em data-action="keeper">Gardien / Keeper</em></span><span><kbd>MAJ</kbd><em data-action="sprint">Sprint</em></span><p id="padHelp" class="pad-help">🎮 A passe · B tir · X tacle · Y gardien · LB changer · RB/RT sprint · Start pause</p><p id="controlsHint" class="controls-hint">Le match est en pause pendant la consultation.</p><button id="closeControls" class="controls-close" type="button">Fermer et reprendre</button></div>
-<div id="updateBox"><span id="updateText">V4.4</span><button id="updateBtn" type="button">🔄 Mise à jour</button></div>
+<div id="updateBox"><span id="updateText">V4.5</span><button id="updateBtn" type="button">🔄 Mise à jour</button></div>
 <div id="banner">Coup d’envoi</div>
 <div id="actionTip">K : récupérer le ballon</div>
 <div id="energy"><div class="mlabel"><span id="energyLabel">Énergie</span><span id="number">N° 10</span></div><div class="meter"><div id="energyFill" class="fill"></div></div></div>
@@ -388,13 +388,13 @@ body{background:radial-gradient(circle at 15% 10%,#34d6ff 0,transparent 28%),rad
 <section id="end" class="screen"><div class="card"><div id="endTag" class="tag">Coup de sifflet final</div><h1 id="result">Victoire !</h1><div id="final">3 – 1</div><div id="scorers" class="scorers"></div><div class="end-body"><div id="stats" class="stats"></div><div id="cupPanel"></div></div><div class="actions"><button id="replay" class="btn"><span>Rejouer</span></button><button id="boardBtn" class="btn alt"><span>Tableau de la Coupe</span></button><button id="back" class="btn alt"><span>Changer les équipes</span></button></div></div></section>
 <section id="cupBoard" class="screen" role="dialog" aria-modal="true" aria-labelledby="boardTitle"><div class="card"><div class="board-head"><div><div id="boardTag" class="tag">Coupe mondiale</div><h2 id="boardTitle">Tirage au sort !</h2></div><div class="board-tabs"><button type="button" id="tabGroups" class="active">Poules</button><button type="button" id="tabKo">Phase finale</button><button type="button" id="tabRank" hidden>Classement</button></div></div><div id="boardBody" class="board-body"></div><div class="board-foot"><span id="boardHint" class="board-hint"></span><button id="boardClose" class="btn alt"><span>Fermer</span></button><button id="boardGo" class="btn"><span>Coup d'envoi !</span></button></div></div></section>
 </main>
-<script src="teams.js?v=44"></script>
-<script src="squads.js?v=44"></script>
-<script src="clubs.js?v=44"></script>
-<script src="cup.js?v=44"></script>
-<script src="graphics.js?v=44"></script>
-<script src="street.js?v=44"></script>
-<script src="events.js?v=44"></script>
+<script src="teams.js?v=45"></script>
+<script src="squads.js?v=45"></script>
+<script src="clubs.js?v=45"></script>
+<script src="cup.js?v=45"></script>
+<script src="graphics.js?v=45"></script>
+<script src="street.js?v=45"></script>
+<script src="events.js?v=45"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id),canvas=$("pitch"),W=1280,H=720;let ctx=canvas.getContext("2d");
@@ -766,7 +766,7 @@ function installAssetFallbacks(){document.querySelectorAll("[data-fallback]").fo
 refreshEvent();installAssetFallbacks();loadPreferences();populate();applyLanguage();initCinematic();build();resetPositions();detectDeviceProfile();try{let pcSaved=typeof localStorage!=="undefined"?localStorage.getItem("bwc-pitch"):null;if(PITCH_COLORS[pcSaved]){pitchColor=pcSaved;$("pitchColor").value=pcSaved}}catch(e){}try{let arSaved=typeof localStorage!=="undefined"?localStorage.getItem("bwc-arena"):null;if(arSaved==="city"||arSaved==="stadium"){arena=arSaved;$("arena").value=arSaved}}catch(e){}$("arena").addEventListener("change",()=>{arena=$("arena").value==="city"?"city":"stadium";savePreference("bwc-arena",arena);cacheStadium();tone(arena==="city"?300:620,.06,"square",.016,180)});canvas.addEventListener("pointerdown",()=>{if(phase==="ANTHEM")anthemSkip=true});$("pitchColor").addEventListener("change",()=>{pitchColor=$("pitchColor").value;if(!PITCH_COLORS[pitchColor])pitchColor="green";savePreference("bwc-pitch",pitchColor);cacheStadium();tone(620,.06,"sine",.016,820)});cacheStadium();requestAnimationFrame(frame);
 // Mises à jour : le jeu installé en plein écran n'a pas de bouton « Actualiser ».
 // version.json (jamais en cache) dit quelle version est en ligne ; le bouton recharge tout sans cache.
-const BWC_BUILD="4.4";let onlineVersion=null;
+const BWC_BUILD="4.5";let onlineVersion=null;
 function updateBoxText(){let fresh=onlineVersion&&onlineVersion!==BWC_BUILD;$("updateBox").classList.toggle("fresh",!!fresh);$("updateText").textContent=fresh?(language==="fr"?"Nouvelle version V"+onlineVersion+" !":"New version V"+onlineVersion+"!"):"V"+BWC_BUILD;$("updateBtn").textContent=language==="fr"?"🔄 Mise à jour":"🔄 Update"}
 function checkUpdate(){if(!window.fetch)return Promise.resolve();return fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(d=>{if(d&&d.version){onlineVersion=String(d.version);updateBoxText()}}).catch(()=>{})}
 function applyUpdate(){$("updateBtn").textContent="⏳";let go=()=>{let v=onlineVersion||Date.now();location.replace(location.pathname+"?v="+encodeURIComponent(v)+"-"+Date.now())};let clear=window.caches&&caches.keys?caches.keys().then(k=>Promise.all(k.map(n=>caches.delete(n)))).catch(()=>{}):Promise.resolve();Promise.all([clear,checkUpdate()]).then(go,go)}

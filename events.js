@@ -15,7 +15,7 @@ const EVENTS={
 function eventFor(date){
   let y=date.getFullYear(),md=(date.getMonth()+1)*100+date.getDate(),day=n=>Math.round((Date.UTC(y,date.getMonth(),date.getDate())-Date.UTC(n.getFullYear(),n.getMonth(),n.getDate()))/864e5),fromEaster=day(easterDate(y));
   if(md>=1220&&md<=1229)return"noel";
-  if(md>=1230||md<=102)return"nouvelan";
+  if(md===1231||md===101)return"nouvelan";
   if(md>=103&&md<=110)return"galette";
   if(fromEaster>=-49&&fromEaster<=-46)return"carnaval";
   if(fromEaster>=-2&&fromEaster<=1)return"paques";
