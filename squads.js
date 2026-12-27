@@ -109,7 +109,7 @@ window.BWC_SQUADS={
 // Transforme les chaînes compactes en listes de joueurs { name, role, starter }.
 window.BWC_SQUAD_LIST=function(country,era){
   let squad=window.BWC_SQUADS[country],raw=squad&&squad[era]||"";
-  return raw?raw.split("|").map(entry=>{let starter=entry[0]==="*",text=starter?entry.slice(1):entry;return{role:text.slice(0,2),name:text.slice(3).trim(),starter}}):[];
+  return raw?raw.split("|").map(entry=>{let starter=entry[0]==="*",text=starter?entry.slice(1):entry;let [name,no]=text.slice(3).split("#");return{role:text.slice(0,2),name:name.trim(),no:no?+no:0,starter}}):[];
 };
 
 // Nations historiques de la Coupe du monde (ajoutées avec les poules façon 2026).
