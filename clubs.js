@@ -105,4 +105,7 @@ BADGES.SB=crest("SB","#e30613","#ffffff");add("Stade Brestois","Stade Brestois",
 BADGES.REN=crest("REN","#e2001a","#111111");add("Stade Rennais","Stade Rennais","🇫🇷","REN",["#e2001a", "#111111", "#e2001a", "#111111"],"*GK Brice Samba|DF Bryan Reynolds|*DF Charlie Cresswell|DF Gonçalo Oliveira|DF Aboubakar Nagida|*MF Valentin Rongier|MF Sebastian Szymański|MF Ludovic Blas|*FW Esteban Lepaul|*FW Boulaye Dia|FW Musa Al-Taamari");
 BADGES.TFC=crest("TFC","#5b2b82","#ffffff");add("Toulouse FC","Toulouse FC","🇫🇷","TFC",["#5b2b82", "#5b2b82", "#5b2b82", "#ffffff"],"*GK Guillaume Restes|DF Seny Koumbassa|*DF Rasmus Nicolaisen|DF David Odogu|DF Christ Tapé|*MF Cristian Cásseres|MF Alexis Vossah|MF Thomas Jørgensen|*FW Casper Tengstedt|*FW Julián Vignolo|FW Santiago Hidalgo");
 BADGES.NO=crest("NO","#d0021b","#ffffff");add("Nîmes Olympique","Nîmes Olympique","🇫🇷","NO",["#d0021b", "#ffffff", "#d0021b", "#ffffff"],"*GK Mickaël Salamone|DF Mouhamed Coulibaly|*DF Pierre Noble Mbemba|DF Evrald Loubacky|DF Najib Bennour|*MF Charif Benhamza|MF Oualid Orinel|MF Vincent Pirès|*FW Sory Doumbouya|*FW Karim Tlili|FW Bissourou Touré");
+// Équipe de l'école : prénoms seuls, le jeu est public.
+BADGES.RAS=crest("RAS","#d2602b","#ffffff");
+add("École Raspail","Raspail School","🏫","RAS",["#d2602b","#ffffff","#d2602b","#ffffff"],"*GK Lucas#1|DF Elliot#40|*DF Calixte#51|DF Simon#98|DF Victor#12|MF Ulysse#8|*MF Léon#17|MF Jaswin#97|*FW Illyan#11|*FW Ethan#10|FW Ilyan#7");
 })();

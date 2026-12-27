@@ -10,7 +10,8 @@ window.BWC_PATTERNS={
 "Fenerbahçe":"stripes","Feyenoord":"halves","Galatasaray":"halves","Inter Milan":"stripes:#000000","Paris Saint-Germain":"band",
 "FC Porto":"stripes","PSV Eindhoven":"stripes","Real Betis":"stripes","Chakhtar Donetsk":"stripes","Slavia Prague":"halves",
 "Sporting CP":"hoops","VfB Stuttgart":"chest",
-"AS Monaco":"diagonal","OGC Nice":"stripes","Angers SCO":"stripes"
+"AS Monaco":"diagonal","OGC Nice":"stripes","Angers SCO":"stripes",
+"École Raspail":"raspail:#ffffff"
 };
 
 // ---------- Pelouse ----------
@@ -71,10 +72,12 @@ function keeperColor(tm){
 function limb(c,x1,y1,x2,y2,w,color){c.strokeStyle=color;c.lineWidth=w;c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke()}
 function shade(hex,t){return t<0?mix(hex6(hex),"#000000",-t):mix(hex6(hex),"#ffffff",t)}
 
-function shirtPattern(c,look){
+function shirtPattern(c,look,view){
   c.fillStyle=look.patternColor;
   switch(look.pattern){
     case"stripes":for(let x of [-7.6,-1.6,4.4])c.fillRect(x,-45,3.2,24);break;
+    // Maillot de l'école : grand T blanc devant, bande blanche pour le nom derrière.
+    case"raspail":if(view===2)c.fillRect(-12,-41.6,24,4.6);else{c.fillRect(-12,-41,24,5.4);c.fillRect(-2.6,-41,5.2,20)}break;
     case"hoops":for(let y of [-41,-34,-27])c.fillRect(-12,y,24,3.4);break;
     case"band":c.fillRect(-2.6,-45,5.2,24);break;
     case"halves":c.fillRect(0,-45,12,24);break;
@@ -100,7 +103,8 @@ function drawArm(c,look,x1,y1,x2,y2,x3,y3,far){
   let d=far?-.2:0,skinC=shade(look.skin,d),sleeve=shade(look.pattern==="sleeves"?look.patternColor:look.shirt,d);
   limb(c,x1,y1,x2,y2,4,skinC);limb(c,x2,y2,x3,y3,look.gk?4.4:3.5,look.gk?sleeve:skinC);
   let t=look.gk?1:.78,ex=x1+(x2-x1)*t,ey=y1+(y2-y1)*t;limb(c,x1,y1,ex,ey,5.8,sleeve);
-  if(!look.gk&&look.pattern!=="sleeves"){c.lineCap="butt";limb(c,ex,ey,ex+(x2-x1)*.2,ey+(y2-y1)*.2,5.8,shade(look.trim,d));c.lineCap="round"}
+  if(!look.gk&&look.pattern==="raspail"){c.lineCap="butt";limb(c,x1+(x2-x1)*.4,y1+(y2-y1)*.4,x1+(x2-x1)*.72,y1+(y2-y1)*.72,5.9,shade(look.patternColor,d));c.lineCap="round"}
+  else if(!look.gk&&look.pattern!=="sleeves"){c.lineCap="butt";limb(c,ex,ey,ex+(x2-x1)*.2,ey+(y2-y1)*.2,5.8,shade(look.trim,d));c.lineCap="round"}
   c.fillStyle=look.gk?"#eef4f7":skinC;c.beginPath();c.arc(x3,y3,look.gk?3.1:2.1,0,Math.PI*2);c.fill();
 }
 
@@ -161,7 +165,7 @@ function drawTorso(c,look,view,flip){
   // Haut du short
   c.fillStyle=look.shorts;c.beginPath();c.moveTo(-wa,-25.5);c.lineTo(wa,-25.5);c.lineTo(wa+.8,-20);c.lineTo(-wa-.8,-20);c.fill();
   c.save();c.beginPath();c.moveTo(-sh+2.6,-43);c.lineTo(sh-2.6,-43);c.quadraticCurveTo(sh+.3,-42,sh,-38);c.quadraticCurveTo(wa+.6,-31,wa+.3,-23.4);c.quadraticCurveTo(0,-22.4,-wa-.3,-23.4);c.quadraticCurveTo(-wa-.6,-31,-sh,-38);c.quadraticCurveTo(-sh-.3,-42,-sh+2.6,-43);c.closePath();c.clip();
-  c.fillStyle=look.shirt;c.fillRect(-12,-46,24,26);shirtPattern(c,look);
+  c.fillStyle=look.shirt;c.fillRect(-12,-46,24,26);shirtPattern(c,look,view);
   let g=c.createLinearGradient(-sh,0,sh,0);g.addColorStop(0,flip?"rgba(0,0,0,.26)":"rgba(255,255,255,.16)");g.addColorStop(.5,"rgba(0,0,0,0)");g.addColorStop(1,flip?"rgba(255,255,255,.16)":"rgba(0,0,0,.26)");c.fillStyle=g;c.fillRect(-12,-46,24,26);
   c.strokeStyle="rgba(0,0,0,.13)";c.lineWidth=.8;c.beginPath();c.moveTo(-wa,-28);c.quadraticCurveTo(-1,-26.4,2,-28.4);c.moveTo(wa,-31);c.quadraticCurveTo(3,-29.6,1,-30.6);c.stroke();
   c.restore();
@@ -170,6 +174,8 @@ function drawTorso(c,look,view,flip){
   // Numéro, toujours lisible (cerné si le maillot a un motif)
   c.save();if(flip)c.scale(-1,1);
   let nx=view===1?(flip?-1.6:1.6):0,size=view===2?11:view===1?8.2:8.6,y=view===2?-29.6:-30.6,busy=/stripes|checks|hoops|band|halves|diagonal|sash|chest/.test(look.pattern||"");
+  if(look.pattern==="raspail"&&view!==2){size=6.4;nx=4.9;y=-28.6}
+  if(look.pattern==="raspail"&&view===2){c.font="900 3.9px 'Segoe UI',Arial,sans-serif";c.textAlign="center";c.fillStyle="#b07d0c";c.fillText(look.name,0,-37.9,14);y=-27.4;size=11.5}
   c.font="900 "+size+"px 'Segoe UI',Arial,sans-serif";c.textAlign="center";c.fillStyle=look.numberColor;
   if(busy){c.strokeStyle=look.numberEdge;c.lineWidth=2.4;c.strokeText(look.no,nx,y)}
   c.fillText(look.no,nx,y);c.restore();
@@ -179,7 +185,7 @@ function playerLook(p){
   let k=p.team.kit.map((v,i)=>i?hex6(v):v),gk=p.role==="GK",h=nameHash(p.playerName),shirt=gk?keeperColor(p.team):k[1],number=contrast(shirt),[motif="",motifColor]=(window.BWC_PATTERNS[p.team.name]||"").split(":");
   return{shirt,shorts:gk?shade(shirt,-.45):k[2],socks:gk?shirt:k[3],trim:gk?shade(shirt,-.5):(colorGap(k[4],shirt)<60?(colorGap(k[2],shirt)<60?shade(shirt,contrast(shirt)==="#fff"?.45:-.3):k[2]):k[4]),
     pattern:gk?"":motif,patternColor:motifColor||k[4],skin:skin(p.no),hair:hair(p.no+h%4),hairStyle:h%5,boots:["#15181d","#f3f5f7","#ff5a1f","#d7ff2e","#2bb6ff"][(h>>>3)%5],
-    no:p.shirtNo||p.no,hat:eventHat(p),gk,numberColor:number,numberEdge:number==="#fff"?"#10202c":"#ffffff"};
+    name:String(p.playerName).toUpperCase(),no:p.shirtNo||p.no,hat:eventHat(p),gk,numberColor:motif==="raspail"&&!gk?"#c40d1e":number,numberEdge:number==="#fff"?"#10202c":"#ffffff"};
 }
 
 function drawPlayer(p){
