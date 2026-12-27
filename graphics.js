@@ -154,7 +154,7 @@ function drawFootballer(c,look,pose){
     torso();drawTorso(c,look,view,flip);drawHead(c,look,view);arm(phase+Math.PI,false);c.restore();
   }else{
     let leg=s=>{let lift=Math.max(0,s*sin)*7*run,hx=s*3.3,hy=-23+up;drawLeg(c,look,hx,hy,s*(3.9+lift*.08),-13.2-lift*.55,s*3.8,-3.2-lift,0,false)};
-    let arm=s=>{if(pose.armsUp){drawArm(c,look,s*8,-39.4,s*10.4,-49,s*4.6,-58.5,false);return}let sw=-s*sin*run,x=s*8;drawArm(c,look,x,-39.4,s*(10.8+run),-32.4-sw*1.5,s*(10.6-run*1.6),-25.6-run*3-sw*3.6,false)};
+    let arm=s=>{if(pose.card&&s>0){drawArm(c,look,8,-39.4,11.5,-49,12.5,-58.5,false);c.fillStyle=pose.card;c.fillRect(8.6,-71,8.4,11.5);c.strokeStyle="rgba(0,0,0,.55)";c.lineWidth=.8;c.strokeRect(8.6,-71,8.4,11.5);return}if(pose.armsUp){drawArm(c,look,s*8,-39.4,s*10.4,-49,s*4.6,-58.5,false);return}let sw=-s*sin*run,x=s*8;drawArm(c,look,x,-39.4,s*(10.8+run),-32.4-sw*1.5,s*(10.6-run*1.6),-25.6-run*3-sw*3.6,false)};
     if(sin>0){leg(-1);leg(1)}else{leg(1);leg(-1)}
     c.translate(0,up);arm(-1);arm(1);drawTorso(c,look,view,flip);drawHead(c,look,view);
   }

@@ -66,7 +66,7 @@ function renderStreet(){
   // Murets derrière les buts
   for(let x of [F.x-F.depth-34,F.x+F.w+F.depth+34])streetPoly([[x,STREET_WALL,0],[x,H-20,0],[x,H-20,30],[x,STREET_WALL,30]],arena==="city"?"#6e3a2d":"#123b74","#ffffff30",2);
   let at=(X,Y,draw)=>{let p=streetPoint(X,Y+8),z=p.s*.94;ctx.save();ctx.translate(p.x,p.y);ctx.scale(z,z);ctx.translate(-X,-Y-8);labelFix=1.3/z;draw();labelFix=1;ctx.restore()};
-  let all=players().map(p=>({y:p.y,draw:()=>at(p.x,p.y,()=>drawPlayer(p))}));all.push({y:ball.y,draw:()=>at(ball.x,ball.y,drawBall)});
+  let all=players().map(p=>({y:p.y,draw:()=>at(p.x,p.y,()=>drawPlayer(p))}));all.push({y:ball.y,draw:()=>at(ball.x,ball.y,drawBall)});if(refereeOn())all.push({y:referee.y,draw:()=>at(referee.x,referee.y,drawReferee)});
   for(let x of [F.x,F.x+F.w]){all.push({y:C.y-F.mouth/2-8,draw:()=>streetGoal(x,true)});all.push({y:C.y+F.mouth/2-8,draw:()=>streetGoal(x,false)})}
   for(let e of eventItems())all.push({y:e.y,draw:()=>at(e.x,e.y,()=>drawEventItem(e))});
   all.sort((a,b)=>a.y-b.y).forEach(e=>e.draw());
