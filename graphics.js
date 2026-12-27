@@ -148,13 +148,13 @@ function drawFootballer(c,look,pose){
   if(view===1){
     let leg=(ph,far)=>{let th=Math.sin(ph)*.78*run+.03,kb=run*(.18+1.15*Math.max(0,Math.cos(ph)))+.06;if(pose.slide){th=far?.15:.75;kb=far?1.2:.02}
       let hy=-23+up,kx=Math.sin(th)*10,ky=hy+Math.cos(th)*10,ax=kx+Math.sin(th-kb)*9.6,ay=ky+Math.cos(th-kb)*9.6;drawLeg(c,look,far?.8:-.4,hy,kx,ky,ax,ay,1,far)};
-    let arm=(ph,far)=>{let a=Math.sin(ph)*.95*run,b=a+.25+1.25*run,x=far?2.4:-4.4,y=-39.2;drawArm(c,look,x,y,x+Math.sin(a)*7.6,y+Math.cos(a)*7.6,x+Math.sin(a)*7.6+Math.sin(b)*7.2,y+Math.cos(a)*7.6+Math.cos(b)*7.2,far)};
+    let arm=(ph,far)=>{if(pose.armsUp){let x=far?2:-2.4,y=-39.2;drawArm(c,look,x,y,x+1.5,-48.5,1.2+(far?1:0),-58,far);return}let a=Math.sin(ph)*.95*run,b=a+.25+1.25*run,x=far?2.4:-4.4,y=-39.2;drawArm(c,look,x,y,x+Math.sin(a)*7.6,y+Math.cos(a)*7.6,x+Math.sin(a)*7.6+Math.sin(b)*7.2,y+Math.cos(a)*7.6+Math.cos(b)*7.2,far)};
     let torso=()=>{c.save();c.translate(0,-23+up);c.rotate(run*.17);c.translate(0,23)};
     torso();arm(phase,true);c.restore();leg(phase+Math.PI,true);leg(phase,false);
     torso();drawTorso(c,look,view,flip);drawHead(c,look,view);arm(phase+Math.PI,false);c.restore();
   }else{
     let leg=s=>{let lift=Math.max(0,s*sin)*7*run,hx=s*3.3,hy=-23+up;drawLeg(c,look,hx,hy,s*(3.9+lift*.08),-13.2-lift*.55,s*3.8,-3.2-lift,0,false)};
-    let arm=s=>{let sw=-s*sin*run,x=s*8;drawArm(c,look,x,-39.4,s*(10.8+run),-32.4-sw*1.5,s*(10.6-run*1.6),-25.6-run*3-sw*3.6,false)};
+    let arm=s=>{if(pose.armsUp){drawArm(c,look,s*8,-39.4,s*10.4,-49,s*4.6,-58.5,false);return}let sw=-s*sin*run,x=s*8;drawArm(c,look,x,-39.4,s*(10.8+run),-32.4-sw*1.5,s*(10.6-run*1.6),-25.6-run*3-sw*3.6,false)};
     if(sin>0){leg(-1);leg(1)}else{leg(1);leg(-1)}
     c.translate(0,up);arm(-1);arm(1);drawTorso(c,look,view,flip);drawHead(c,look,view);
   }
@@ -197,8 +197,10 @@ function drawPlayer(p){
   ctx.fillStyle="rgba(0,14,6,.20)";ctx.beginPath();ctx.ellipse(x+9,y+5,19,5.5,-.22,0,Math.PI*2);ctx.fill();
   ctx.fillStyle="rgba(0,14,6,.36)";ctx.beginPath();ctx.ellipse(x+1,y+8,10.5,4,0,0,Math.PI*2);ctx.fill();
   if(active){let col=gk?"#d7a7ff":"#9cff65";ctx.strokeStyle=col;ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(x,y+8,22+Math.sin(performance.now()*.008)*2,11,0,0,Math.PI*2);ctx.stroke();ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(x,y-66);ctx.lineTo(x-6,y-74);ctx.lineTo(x+6,y-74);ctx.fill()}
-  ctx.save();ctx.translate(x,y+8);drawFootballer(ctx,playerLook(p),{view,flip:view===1&&fx<0,run:slide?1:run,phase:p.stride||0,slide,stagger:p.stun>0});ctx.restore();
-  ctx.save();if(labelFix!==1){ctx.translate(x,y-72);ctx.scale(labelFix,labelFix);ctx.translate(-x,-y+72)}
+  ctx.save();ctx.translate(x,y+8);drawFootballer(ctx,playerLook(p),{view,flip:view===1&&fx<0,run:slide?1:run,phase:p.stride||0,slide,stagger:p.stun>0,armsUp:p.armsUp>0});ctx.restore();
+  // Touche : le coéquipier visé est entouré en jaune.
+  if(throwIn&&throwIn.taker===selected&&selected.team===home&&!charging&&passTarget(selected,false)===p){ctx.strokeStyle="#ffd834";ctx.lineWidth=3;ctx.setLineDash([7,5]);ctx.beginPath();ctx.ellipse(x,y+8,24,12,0,0,Math.PI*2);ctx.stroke();ctx.setLineDash([])}
+  let up=p.armsUp>0?16:0;ctx.save();ctx.translate(0,-up);if(labelFix!==1){ctx.translate(x,y-72);ctx.scale(labelFix,labelFix);ctx.translate(-x,-y+72)}
   let label=shortPlayerName(p.playerName,p.team.name);ctx.font="1000 11px Segoe UI";ctx.textAlign="center";let labelWidth=Math.min(104,ctx.measureText(label).width+16),labelY=Math.round(y-93),lx=Math.round(x);
   ctx.fillStyle=active?(gk?"#392472f2":"#193c10f2"):"#06131df0";ctx.fillRect(lx-labelWidth/2,labelY,labelWidth,18);ctx.strokeStyle=active?"#ffffffc9":"#65cce58c";ctx.lineWidth=1;ctx.strokeRect(lx-labelWidth/2+.5,labelY+.5,labelWidth-1,17);
   ctx.fillStyle=active?(gk?"#f1ddff":"#d9ff74"):"#fff";ctx.fillText(label,lx,labelY+13);
